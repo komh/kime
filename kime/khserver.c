@@ -253,6 +253,15 @@ MRESULT khs_umCheckDBCSSupport( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 
     qcp = SHORT1FROMMR( WinSendMsg( hwndTarget, WM_QUERYCONVERTPOS,
                                    MPFROMP( pkhscd->pCursorPos ), 0 ));
+    if( qcp != QCP_CONVERT )
+    {
+        CHAR szClassName[ 80 ];
+
+        /* Workaround for a windowed VIO session */
+        WinQueryClassName( hwndTarget, sizeof( szClassName ), szClassName );
+        if( strcmp( szClassName, "Shield") == 0 )
+            qcp = QCP_CONVERT;
+    }
 
     return MRFROMLONG( qcp == QCP_CONVERT );
 }

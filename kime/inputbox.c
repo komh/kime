@@ -249,6 +249,24 @@ static VOID setIBPos( HWND hwnd )
 
     rc = SHORT1FROMMR( WinSendMsg( hwndCurrentInput, WM_QUERYCONVERTPOS,
                                    MPFROMP( pibcd->pCursorPos ), 0 ));
+    if( rc != QCP_CONVERT )
+    {
+        CHAR szClassName[ 80 ];
+
+        /* Workaround for a windowed VIO session */
+        WinQueryClassName( hwndCurrentInput,
+                           sizeof( szClassName ), szClassName );
+        if( strcmp( szClassName, "Shield") == 0 )
+        {
+            pibcd->pCursorPos->xLeft    = -1;
+            pibcd->pCursorPos->yBottom  = -1;
+            pibcd->pCursorPos->xRight   = 0;
+            pibcd->pCursorPos->yTop     = 0;
+
+            rc = QCP_CONVERT;
+        }
+    }
+
     if( rc == QCP_CONVERT )
     {
         POINTL ptl = { pibcd->pCursorPos->xLeft, pibcd->pCursorPos->yBottom };
