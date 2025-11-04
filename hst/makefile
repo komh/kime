@@ -1,7 +1,7 @@
 .SUFFIXES:	.c .o .obj
 CC = gcc
 CFLAGS = -Wall -Wno-format -Wno-parentheses -O -DDEBUG -g
-CFLAGS2 = -Zomf -Zsys -Wall -Wno-format -Wno-parentheses -O3 -s
+CFLAGS2 = -Zomf -Wall -Wno-format -Wno-parentheses -O3 -s
 
 CP = cp
 RM = rm

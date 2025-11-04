@@ -2,7 +2,7 @@
 #define INCL_GPIPRIMITIVES
 #include <os2.h>
 #include <stdio.h>
-#include <strings.h>
+#include <string.h>
 #include "hch.h"
 #include "hout.h"
 #include "font.h"
@@ -352,7 +352,7 @@ HANCHAR hch = HCHFROM2CH(*pch_head,*pch_tail);
 
         pfont=&hout_internal_SpecFont[X32(idx1)];
         for(i=0;i<16;i++,pbits+=line_len)
-            *((USHORT*)(pbits)) = *(((USHORT*)pfont)++);
+            *((USHORT*)(pbits)) = *(USHORT *)pfont, pfont += 2;
 
         pbits -= X16(line_len);
         return;
@@ -376,7 +376,7 @@ HANCHAR hch = HCHFROM2CH(*pch_head,*pch_tail);
 #endif
             pfont=&hout_internal_HanjaFont[X32(idx1)];
             for (i=0;i<16;i++,pbits+=line_len)
-                *((USHORT*)(pbits))  = *(((USHORT*)pfont)++);
+                *((USHORT*)(pbits))  = *(USHORT *)pfont, pfont += 2;
 
             pbits -= X16(line_len);
             return;
@@ -404,9 +404,9 @@ HANCHAR hch = HCHFROM2CH(*pch_head,*pch_tail);
 //  if (!lst) pfont3=(PBYTE)blank_font;
     for(i=0;i<16;i++)
         {
-        *((USHORT*)(pbits))  = *(((USHORT*)pfont )++);
-        *((USHORT*)(pbits)) |= *(((USHORT*)pfont2)++);
-        *((USHORT*)(pbits)) |= *(((USHORT*)pfont3)++);
+        *((USHORT*)(pbits))  = *(USHORT *)pfont, pfont += 2;
+        *((USHORT*)(pbits)) |= *(USHORT *)pfont2, pfont2 += 2;
+        *((USHORT*)(pbits)) |= *(USHORT *)pfont3, pfont3 += 2;
         pbits+=line_len;
         }
     pbits -= X16(line_len);

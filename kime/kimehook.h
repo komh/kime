@@ -20,7 +20,7 @@ typedef struct tagHOOKDATA
     HWND hwndKHS;
 } HOOKDATA, *PHOOKDATA;
 
-extern OPTDLGPARAM kimeOpt;
+extern OPTDLGPARAM kimeOpt __asm__("kimeOpt");
 
 BOOL EXPENTRY installHook( HAB, PHOOKDATA );
 VOID EXPENTRY uninstallHook( VOID );
