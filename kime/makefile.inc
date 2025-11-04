@@ -2,8 +2,8 @@
 
 CC		 = gcc
 CFLAGS	 = -Wall -Zomf -Zcrtdll -s
-LFLAGS	 = -lwrap
-LFDLL	 = -Zdll -Zso -Zsys -Zomf
+LFLAGS   =
+LFDLL    = -Zdll -Zomf
 
 ifdef DEBUG
 CFLAGS := $(CFLAGS) -DDEBUG

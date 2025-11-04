@@ -63,7 +63,7 @@
 
 #define WC_HCHLB    "HanCharListBox"
 
-OPTDLGPARAM kimeOpt = { KL_KBD2, TRUE, TRUE, FALSE };
+OPTDLGPARAM kimeOpt = { KL_KBD2, TRUE };
 
 static HAB hab = 0;
 static HWND hwndKime = NULLHANDLE;
