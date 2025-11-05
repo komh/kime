@@ -14,13 +14,14 @@ extern "C" {
 
 typedef struct tagHOOKDATA
 {
-    HWND hwndKime;
-    HWND hwndHIA;
-    HWND hwndIB;
-    HWND hwndKHS;
+    HWND hd_hwndKime;
+    HWND hd_hwndHIA;
+    HWND hd_hwndIB;
+    HWND hd_hwndKHS;
 } HOOKDATA, *PHOOKDATA;
 
-extern OPTDLGPARAM kimeOpt __asm__("kimeOpt");
+extern POPTDLGPARAM pKimeOpt __asm__("pKimeOpt");
+#define kimeOpt (*pKimeOpt)
 
 BOOL EXPENTRY installHook( HAB, PHOOKDATA );
 VOID EXPENTRY uninstallHook( VOID );
