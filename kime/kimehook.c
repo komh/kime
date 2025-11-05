@@ -60,29 +60,52 @@
 #endif
 
 #define DLL_NAME    "KIMEHOOK"
+#define SHMEM_NAME  "\\SHAREMEM\\KIMEHOOK.MEM"
 
 #define WC_HCHLB    "HanCharListBox"
 
-OPTDLGPARAM kimeOpt = { KL_KBD2, TRUE };
+#undef kimeOpt
 
-static HAB hab = 0;
-static HWND hwndKime = NULLHANDLE;
-static HWND hwndHIA = NULLHANDLE;
-static HWND hwndIB = NULLHANDLE;
-static HWND hwndKHS = NULLHANDLE;
-static HWND hwndCurrentInput = NULLHANDLE;
+typedef struct tagKIMEHOOKDATA
+{
+    OPTDLGPARAM kimeOpt;
 
-static HMODULE hm = NULLHANDLE;
+    HAB hab;
+    HWND hwndKime;
+    HWND hwndHIA;
+    HWND hwndIB;
+    HWND hwndKHS;
+    HWND hwndCurrentInput;
 
-static HANCHAR hchComposing = 0;
-static BOOL supportDBCS = FALSE;
-static BOOL exception = FALSE;
+    HMODULE hm;
+
+    HANCHAR hchComposing;
+    BOOL supportDBCS;
+    BOOL exception;
 
 #ifdef FOCUS_ON
-static BOOL inputFocusChanged = FALSE;
+    BOOL inputFocusChanged;
 #endif
+    PFNWP oldKimeWndProc;
+} KIMEHOOKDATA, *PKIMEHOOKDATA;
 
-static PFNWP oldKimeWndProc = NULL;
+#define kimeOpt             ( pkhd->kimeOpt )
+#define hab                 ( pkhd->hab )
+#define hwndKime            ( pkhd->hwndKime )
+#define hwndHIA             ( pkhd->hwndHIA )
+#define hwndIB              ( pkhd->hwndIB )
+#define hwndKHS             ( pkhd->hwndKHS )
+#define hwndCurrentInput    ( pkhd->hwndCurrentInput )
+#define hm                  ( pkhd->hm )
+#define hchComposing        ( pkhd->hchComposing )
+#define supportDBCS         ( pkhd->supportDBCS )
+#define exception           ( pkhd->exception )
+#define inputFocusChanged   ( pkhd->inputFocusChanged )
+#define oldKimeWndProc      ( pkhd->oldKimeWndProc )
+
+POPTDLGPARAM pKimeOpt = NULL;
+static PKIMEHOOKDATA pkhd = NULL;
+
 static VOID sendCharToWnd( HANCHAR hch );
 static MRESULT EXPENTRY newKimeWndProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2 );
 
@@ -124,7 +147,56 @@ static BOOL isHCHLB( HWND hwnd );
 static VOID storeMsg( char *format, ... );
 #endif
 
-BOOL EXPENTRY inputHook( HAB hab, PQMSG pQmsg, USHORT fsOptions )
+int _CRT_init(void);
+void _CRT_term(void);
+void __ctordtorInit(void);
+void __ctordtorTerm(void);
+
+unsigned long _System _DLL_InitTerm( unsigned long hmod, unsigned long ulFlag )
+{
+    switch( ulFlag )
+    {
+        case 0 : /* for initialization */
+            if( _CRT_init() == -1 )
+                return 0;
+
+            __ctordtorInit();
+
+            if( DosAllocSharedMem(( PPVOID )&pkhd, SHMEM_NAME, 4096,
+                                   fPERM | PAG_COMMIT /*| OBJ_ANY */ ) == 0)
+            {
+                kimeOpt.kbdLayout = KL_KBD2;
+                kimeOpt.useOS2IME = TRUE;
+            }
+            else if( DosGetNamedSharedMem(( PPVOID )&pkhd, SHMEM_NAME, fPERM )
+                        != 0 )
+            {
+                __ctordtorTerm();
+                _CRT_term();
+
+                return 0;
+            }
+            pKimeOpt = &kimeOpt;
+
+            IM32Init();
+
+            return 1;
+
+        case 1 : /* for termination */
+            IM32Term();
+
+            DosFreeMem( pkhd );
+
+            __ctordtorTerm();
+            _CRT_term();
+
+            return 1;
+   }
+
+   return 0;
+}
+
+BOOL EXPENTRY inputHook( HAB habAB, PQMSG pQmsg, USHORT fsOptions )
 {
     if(( pQmsg->msg >= WM_BUTTONCLICKFIRST ) && ( pQmsg->msg <= WM_BUTTONCLICKLAST ))
     {
@@ -174,17 +246,17 @@ BOOL EXPENTRY inputHook( HAB hab, PQMSG pQmsg, USHORT fsOptions )
     return FALSE;
 }
 
-BOOL EXPENTRY accelHook( HAB hab, PQMSG pQmsg, USHORT fsOptions )
+BOOL EXPENTRY accelHook( HAB habAB, PQMSG pQmsg, USHORT fsOptions )
 {
     return kimeAccelHook( pQmsg );
 }
 
-VOID EXPENTRY sendMsgHook( HAB hab, PSMHSTRUCT psmh, BOOL fInterTask )
+VOID EXPENTRY sendMsgHook( HAB habAB, PSMHSTRUCT psmh, BOOL fInterTask )
 {
     kimeSendMsgHook( psmh );
 }
 
-BOOL EXPENTRY destroyWindowHook( HAB hab, HWND hwnd, ULONG ulReserved )
+BOOL EXPENTRY destroyWindowHook( HAB habAB, HWND hwnd, ULONG ulReserved )
 {
     if( findWnd( hwnd ))
         delWnd( hwnd );
@@ -197,18 +269,16 @@ BOOL EXPENTRY installHook( HAB habAB, PHOOKDATA phd )
     if( DosQueryModuleHandle( DLL_NAME, &hm ) != 0 )
         return FALSE;
 
-    IM32Init();
-
     hab = habAB;
     WinSetHook( hab, NULLHANDLE, HK_INPUT, ( PFN )inputHook, hm );
     WinSetHook( hab, NULLHANDLE, HK_ACCEL, ( PFN )accelHook, hm );
     WinSetHook( hab, NULLHANDLE, HK_SENDMSG, ( PFN )sendMsgHook, hm );
     WinSetHook( hab, NULLHANDLE, HK_DESTROYWINDOW, (PFN)destroyWindowHook, hm );
 
-    hwndKime = phd->hwndKime;
-    hwndHIA = phd->hwndHIA;
-    hwndIB = phd->hwndIB;
-    hwndKHS = phd->hwndKHS;
+    hwndKime = phd->hd_hwndKime;
+    hwndHIA = phd->hd_hwndHIA;
+    hwndIB = phd->hd_hwndIB;
+    hwndKHS = phd->hd_hwndKHS;
 
     hwndCurrentInput = WinQueryFocus( HWND_DESKTOP );
 
@@ -230,8 +300,6 @@ VOID EXPENTRY uninstallHook( VOID )
     WinReleaseHook( hab, NULLHANDLE, HK_DESTROYWINDOW, (PFN)destroyWindowHook, hm );
 
     WinBroadcastMsg(HWND_DESKTOP, WM_NULL, 0, 0, BMSG_FRAMEONLY | BMSG_POST);
-
-    IM32Term();
 }
 
 /*

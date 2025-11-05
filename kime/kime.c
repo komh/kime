@@ -296,10 +296,10 @@ MRESULT wmCreate( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     if( kime == NULL )
         return MRFROMLONG( TRUE );
 
-    hd.hwndKime = hwnd;
-    hd.hwndHIA = kime->hwndHIA = HIACreateHanAutomata( hwnd, ID_HIA );
-    hd.hwndIB = kime->hwndIB = IBCreateInputBox( hwnd, ID_INPUTBOX );
-    hd.hwndKHS = kime->hwndKHS = KHSCreateKimeHookServer( hwnd, ID_KHS );
+    hd.hd_hwndKime = hwnd;
+    hd.hd_hwndHIA = kime->hwndHIA = HIACreateHanAutomata( hwnd, ID_HIA );
+    hd.hd_hwndIB = kime->hwndIB = IBCreateInputBox( hwnd, ID_INPUTBOX );
+    hd.hd_hwndKHS = kime->hwndKHS = KHSCreateKimeHookServer( hwnd, ID_KHS );
 
     WinSendMsg( kime->hwndHIA, HIAM_SETKBDTYPE, MPFROMLONG( kimeOpt.kbdLayout ), 0 );
 
