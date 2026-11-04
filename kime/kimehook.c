@@ -507,6 +507,67 @@ BOOL kimeAccelHook( PQMSG pQmsg )
             //patched = TRUE;
         }
 
+        if(!( WinGetKeyState( HWND_DESKTOP, VK_NUMLOCK ) & 0x8000 ) &&
+           ( fsFlags & KC_SHIFT ) && ( fsFlags & KC_SCANCODE ) &&
+           (( ucScancode >= 0x47 && ucScancode <= 0x49 ) ||
+            ( ucScancode >= 0x4B && ucScancode <= 0x4D ) ||
+            ( ucScancode >= 0x4F && ucScancode <= 0x53 )))
+        {
+            fsFlags &= ~KC_CHAR;
+            fsFlags |= KC_VIRTUALKEY;
+
+            switch( ucScancode )
+            {
+                case 0x47:
+                    usVk = VK_HOME;
+                    break;
+
+                case 0x48:
+                    usVk = VK_UP;
+                    break;
+
+                case 0x49:
+                    usVk = VK_PAGEUP;
+                    break;
+
+                case 0x4B:
+                    usVk = VK_LEFT;
+                    break;
+
+                case 0x4C:
+                    usVk = 0;
+                    fsFlags &= ~KC_VIRTUALKEY;
+                    break;
+
+                case 0x4D:
+                    usVk = VK_RIGHT;
+                    break;
+
+                case 0x4F:
+                    usVk = VK_END;
+                    break;
+
+                case 0x50:
+                    usVk = VK_DOWN;
+                    break;
+
+                case 0x51:
+                    usVk = VK_PAGEDOWN;
+                    break;
+
+                case 0x52:
+                    usVk = VK_INSERT;
+                    break;
+
+                case 0x53:
+                    usVk = VK_DELETE;
+                    break;
+            }
+
+            pQmsg->mp1 = MPFROMSH2CH( fsFlags, ucRepeat, ucScancode );
+            pQmsg->mp2 = MPFROM2SHORT( usCh, usVk );
+        }
+
         callHanja = isHanjaKey( fsFlags, ucScancode, usVk, usCh );
         if((( fsFlags & KC_KEYUP ) ||
             (( fsFlags & 0x0FFF ) == KC_SCANCODE ) ||
