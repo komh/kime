@@ -149,7 +149,7 @@ include Makefile.common
 CP := cp
 
 KIME-FILES := kime$(EXE_EXT) kimehook$(DLL_EXT) kimexcpt.dat
-CLEAN-FILES += $(KIME_FILES)
+CLEAN-FILES += $(KIME-FILES)
 
 all : $(KIME-FILES)
 
