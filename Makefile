@@ -153,5 +153,8 @@ CLEAN-FILES += $(KIME-FILES)
 
 all : $(KIME-FILES)
 
-kime% : kime/kime%
+$(KIME-FILES) : % : kime/%
 	$(CP) $< $@
+
+$(addprefix kime/,$(KIME-FILES)): $(SUBDIRS)
+	@:
