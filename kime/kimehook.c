@@ -507,8 +507,8 @@ BOOL kimeAccelHook( PQMSG pQmsg )
             //patched = TRUE;
         }
 
-        if(!( WinGetKeyState( HWND_DESKTOP, VK_NUMLOCK ) & 0x8000 ) &&
-           ( fsFlags & KC_SHIFT ) && ( fsFlags & KC_SCANCODE ) &&
+        if(( fsFlags & KC_SHIFT ) && ( fsFlags & KC_CHAR ) &&
+           ( fsFlags & KC_SCANCODE ) &&
            (( ucScancode >= 0x47 && ucScancode <= 0x49 ) ||
             ( ucScancode >= 0x4B && ucScancode <= 0x4D ) ||
             ( ucScancode >= 0x4F && ucScancode <= 0x53 )))
