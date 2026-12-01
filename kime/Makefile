@@ -39,7 +39,7 @@ CXXFLAGS +=
 LDFLAGS  +=
 else
 # specify flags for debug mode
-CFLAGS   +=
+CFLAGS   += -DDEBUG
 CXXFLAGS +=
 LDFLAGS  +=
 endif
