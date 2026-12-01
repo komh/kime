@@ -616,7 +616,7 @@ BOOL kimeAccelHook( PQMSG pQmsg )
                 return TRUE;
             }
 
-            if( callHanja )
+            if( callHanja && queryIMEHanEng( hwndCurrentInput ))
             {
                 callIMEHanja( hwndCurrentInput );
 
