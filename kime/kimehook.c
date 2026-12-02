@@ -37,6 +37,7 @@
 #include "kimehook.h"
 #include "kimeconv.inc"
 
+#include "except.h"
 #include "inputbox.h"
 #include "../hanlib/han.h"
 
@@ -57,6 +58,18 @@
 
 #ifndef HK_ACCEL
 #define HK_ACCEL    17
+#endif
+
+#ifndef VK_DBE_ALPHANUMERIC
+#define VK_DBE_ALPHANUMERIC     0x80
+#endif
+
+#ifndef VK_DBE_HANJA
+#define VK_DBE_HANJA            0x87
+#endif
+
+#ifndef VK_DBE_HANGEUL
+#define VK_DBE_HANGEUL          0x88
 #endif
 
 #define DLL_NAME    "KIMEHOOK"
@@ -81,7 +94,7 @@ typedef struct tagKIMEHOOKDATA
 
     HANCHAR hchComposing;
     BOOL supportDBCS;
-    BOOL exception;
+    LONG exception;
 
 #ifdef FOCUS_ON
     BOOL inputFocusChanged;
@@ -606,7 +619,62 @@ BOOL kimeAccelHook( PQMSG pQmsg )
         if( kimeOpt.useOS2IME )
         {
             if( exception /* || !supportDBCS */)
+            {
+                if(( fsFlags & KC_VIRTUALKEY ) &&
+                   ((( exception & EXCEPTF_HANGUL ) &&
+                    ( usVk == VK_DBE_HANGEUL || usVk == VK_DBE_ALPHANUMERIC )) ||
+                    (( exception & EXCEPTF_HANJA ) && usVk == VK_DBE_HANJA )))
+                {
+                    BYTE fsModFlags;
+                    BYTE ucModScan;
+                    USHORT usModVk;
+                    BYTE bState;
+                    BYTE abKeyState[ 256 ];
+
+                    if( usVk == VK_DBE_HANJA )
+                    {
+                        // Ctrl+Space
+                        fsModFlags = KC_CTRL;
+                        ucModScan = 0x1D;   // L-Ctrl
+                        usModVk = VK_CTRL;
+                    }
+                    else
+                    {
+                        // Shift+Space
+                        fsModFlags = KC_SHIFT;
+                        ucModScan = 0x2a;   // L-Shift
+                        usModVk = VK_SHIFT;
+                    }
+
+                    // some programs such as HWPPM.EXE distinguish R-Shift from L-Shift
+                    // send fake modifier
+                    WinSendMsg( hwndCurrentInput, WM_CHAR,
+                                MPFROMSH2CH( KC_SCANCODE | KC_VIRTUALKEY, 1, ucModScan ),
+                                MPFROM2SHORT( 0, usModVk ));
+
+                    // get modifier state
+                    WinSetKeyboardStateTable( HWND_DESKTOP, abKeyState, FALSE );
+                    bState = abKeyState[ usModVk ];
+
+                    // some programs such as HWPPM.EXE check the state of Shift with WinGetKeyState()
+                    // make fake modifier pressed
+                    abKeyState[ usModVk ] |= 0x80;
+                    WinSetKeyboardStateTable( HWND_DESKTOP, abKeyState, TRUE );
+
+                    // send fake modifier+Space
+                    WinSendMsg( hwndCurrentInput, WM_CHAR,
+                                MPFROMSH2CH( KC_CHAR | KC_VIRTUALKEY | KC_SCANCODE | fsModFlags, 1, 0x39 ),
+                                MPFROM2SHORT( 0x20, VK_SPACE ));
+
+                    // necessary to send fake modifier up ?
+
+                    // restore modifier state
+                    abKeyState[ usModVk ] = bState;
+                    WinSetKeyboardStateTable( HWND_DESKTOP, abKeyState, TRUE );
+                }
+
                 return FALSE;
+            }
 
             if((( fsFlags & ( KC_ALT | KC_CTRL | KC_SHIFT )) == KC_SHIFT ) &&
                (( fsFlags & KC_VIRTUALKEY ) && ( usVk == VK_SPACE )))

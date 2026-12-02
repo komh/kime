@@ -88,23 +88,43 @@ void exceptQueryName( char *buf, int index, char *name, int len )
     *( qname + 1 ) = 0;
 }
 
-BOOL exceptFindName( char *buf, char *name )
+LONG exceptFindName( char *buf, char *name )
 {
     char bufName[ 256 ];
     int count;
+    char *p;
     int i;
+    LONG flags = EXCEPTF_NONE;
 
     if( buf == NULL )
-        return FALSE;
+        return EXCEPTF_NONE;
 
     count = exceptQueryCount( buf );
     for( i = 0; i < count; i ++ )
     {
         exceptQueryName( buf, i, bufName, sizeof( bufName ) - 1 );
-        if( stricmp( name, bufName ) == 0 )
-            return TRUE;
+
+        p = strchr( bufName, ';');
+        if( p == NULL )
+            p = bufName + strlen( bufName );
+
+        if( strnicmp( name, bufName, p - bufName ) == 0 )
+        {
+            flags |= EXCEPTF_PROG;
+
+            if( *p++ == ';')
+            {
+                if( *p != '\0' && *p++ == '1')
+                    flags |= EXCEPTF_HANGUL;
+
+                if( *p != '\0' && *p == '1')
+                    flags |= EXCEPTF_HANJA;
+            }
+
+            return flags;
+        }
     }
 
-    return FALSE;
+    return EXCEPTF_NONE;
 }
 
