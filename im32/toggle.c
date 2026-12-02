@@ -48,3 +48,14 @@ VOID callIMEHanja( HWND hwnd )
 
     ImReleaseInstance( hwnd, himi );
 }
+
+VOID removeIME( HWND hwnd )
+{
+    HIMI himi;
+
+    ImGetInstance( hwnd, &himi );
+
+    ImSetCurrentIME( himi, SCI_NOIME, 0 );
+
+    ImReleaseInstance( hwnd, himi );
+}
