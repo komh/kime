@@ -743,6 +743,10 @@ VOID kimeSendMsgHook( PSMHSTRUCT psmh )
 
             setHanStatus( hwnd, fHanStatus );
         }
+        else if( ulReq == IMR_INSTANCEACTIVATE &&
+                 HIUSHORT( ulStatus ) == TRUE &&
+                 checkExceptWindow( hwnd ))
+            removeIME( hwnd );
     }
 }
 

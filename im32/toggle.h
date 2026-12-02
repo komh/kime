@@ -8,6 +8,7 @@ extern "C" {
 BOOL queryIMEHanEng( HWND hwnd );
 VOID toggleIMEHanEng( HWND hwnd );
 VOID callIMEHanja( HWND hwnd );
+void removeIME( HWND hwnd );
 
 #ifdef __cplusplus
 }
