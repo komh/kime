@@ -270,12 +270,27 @@ MRESULT khs_umIsExceptWindow( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {
     PKHSCD      pkhscd = WinQueryWindowPtr( hwnd, 0 );
     HWND        hwndTarget = HWNDFROMMP( mp1 );
+    CHAR        szClassName[ 80 ];
     PID         pid;
     PCHAR       modulePath;
     PCHAR       moduleName;
     ULONG       maxPathLen;
     APIRET      rc;
     BOOL        result;
+
+    // exclude pre-registered WC_* classes because they supports IME
+    WinQueryClassName( hwndTarget, sizeof( szClassName ), szClassName );
+    if( szClassName[ 0 ] == '#')
+    {
+        int i = 1;
+
+        // pre-registered WC_* classess are in the form '#nnnnn'
+        while( szClassName[ i ] >= '0' && szClassName[ i ] <= '9')
+            i++;
+
+        if( szClassName[ i ] == '\0' && i > 1 && i <= 6 )
+            return EXCEPTF_NONE;
+    }
 
     WinQueryWindowProcess( hwndTarget, &pid, NULL );
 
