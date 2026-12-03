@@ -356,6 +356,8 @@ MRESULT khs_umStoreMsg( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     fprintf( pkhscd->fp, "%s", ( PSZ )mp1 );
     fflush( pkhscd->fp );
 
+    DosFreeMem( mp1 );
+
     return 0;
 }
 
