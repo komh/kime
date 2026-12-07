@@ -122,7 +122,7 @@ MRESULT hchlbc_wmChar( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 //  UCHAR   ucChar  = CHAR1FROMMP(mp2);
 //  UCHAR   ucScancode = CHAR4FROMMP(mp1);
 
-    if(( fsFlags & KC_KEYUP ) || ( fsFlags & !KC_VIRTUALKEY ) || ( ucVkey == VK_TAB ))
+    if(( fsFlags & KC_KEYUP ) || !( fsFlags & KC_VIRTUALKEY ) || ( ucVkey == VK_TAB ))
         return WinDefWindowProc( hwnd, WM_CHAR, mp1, mp2 );
 
     switch( ucVkey )

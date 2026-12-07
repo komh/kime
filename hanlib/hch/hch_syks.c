@@ -429,7 +429,7 @@ unsigned long idx;
                 if (Single[idx]==code) return (0xA400 | (idx+0xA1));
             return 0x2020;
             } else {
-            code = (code & HCH_MID_MASK) | (0x0003 << 5); // insert 'ah'
+            code = (code & HCH_MID_INVERTED_MASK) | (0x0003 << 5); // insert 'ah'
             }
         }
     if (((code&HCH_FST_MASK)==HCH_FST_FILL_SHIFTED) &&
@@ -441,7 +441,7 @@ unsigned long idx;
                 if (Single[idx]==code) return (0xA400 | (idx+0xA1));
             return 0x2020;
             } else {
-            code = (code & HCH_FST_MASK) | (0x000D << 10); // insert 'o' (not oh)
+            code = (code & HCH_FST_INVERTED_MASK) | (0x000D << 10); // insert 'o' (not oh)
             }
         }
     if (((code&HCH_FST_MASK)==HCH_FST_FILL_SHIFTED) &&
