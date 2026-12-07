@@ -496,7 +496,7 @@ BOOL kimeAccelHook( PQMSG pQmsg )
 
         if(( fsFlags & KC_VIRTUALKEY ) &&
            ( usVk == VK_PAGEDOWN + 0x90 ) &&
-           ( ucScancode = 0x96 ))
+           ( ucScancode == 0x96 ))
         {
             usVk = VK_PAGEDOWN;
             ucScancode = 0x67;

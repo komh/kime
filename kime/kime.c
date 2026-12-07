@@ -13,7 +13,7 @@
 
 #include "inputbox.h"
 #include "../hanlib/han.h"
-#include "../hst/hst.h"
+#include "../hst/HST.h"
 
 #define KIME_NAME   "K Input Method Editor"
 
