@@ -128,13 +128,6 @@ HStaticText *hst = WinQueryWindowPtr(hwnd,WINWORD_INSTANCE);
 
 MRESULT hst_wmSize(HWND hwnd,MPARAM mp1,MPARAM mp2)
 {
-ULONG flStyle = WinQueryWindowULong( hwnd, QWL_STYLE );
-USHORT ncx,ncy;
-
-	ncx = SHORT1FROMMP(mp2);
-	ncy = SHORT2FROMMP(mp2);
-	flStyle = 0;
-
 	return 0L;
 }
 
@@ -203,7 +196,7 @@ int x=0,y=0;
 
 		str = malloc(strlen(hst->str)+1);
 		strcpy(str,hst->str);
-		hch_ks2systr(str);
+		hch_ks2systr((unsigned char *)str);
 		GpiSetColor(hps,hst->fgColor);
 		
 		if (flStyle & DT_LEFT)

@@ -356,6 +356,7 @@ HANCHAR cl = hch&0x00FF;
         (cl<HCH_WKS_LBEGIN)) return HCH_DOUBLE_SPACE;
 
     if (ch <= HCH_WKS_SPECIAL_END) // special
+        {
         if (ch==HCH_WKS_SINGLE) // single jaso
         {
 
@@ -371,6 +372,7 @@ HANCHAR cl = hch&0x00FF;
             else
             tgcl=cl;
         return ((tgch << 8)|tgcl);
+        }
         }
     if ((ch >= HCH_WKS_HAN_BEGIN) && (ch <= HCH_WKS_HAN_END)) // KS han
         return KStbl[(unsigned long)((ch-HCH_WKS_HAN_BEGIN)*94+(cl-HCH_WKS_LBEGIN))];
@@ -389,7 +391,7 @@ HANCHAR hch;
 
     pch = s;
     pch2 = s;
-    while (hch = hch_getNextHch(&pch))
+    while ((hch = hch_getNextHch(&pch)))
         {
         hch = hch_ks2sy(hch);
         if (hch==HCH_DOUBLE_SPACE)
@@ -420,6 +422,7 @@ unsigned long idx;
 
     if (((code&HCH_FST_MASK)!=HCH_FST_FILL_SHIFTED) &&
         ((code&HCH_MID_MASK)==HCH_MID_FILL_SHIFTED))
+        {
         if ((code&HCH_LST_MASK)==HCH_LST_FILL_SHIFTED)
             {
             for (idx=0;idx<SINGLENUM;idx++)
@@ -428,8 +431,10 @@ unsigned long idx;
             } else {
             code = (code & HCH_MID_MASK) | (0x0003 << 5); // insert 'ah'
             }
+        }
     if (((code&HCH_FST_MASK)==HCH_FST_FILL_SHIFTED) &&
         ((code&HCH_MID_MASK)!=HCH_MID_FILL_SHIFTED))
+        {
         if ((code&HCH_LST_MASK)==HCH_LST_FILL_SHIFTED)
             {
             for (idx=0;idx<SINGLENUM;idx++)
@@ -438,8 +443,10 @@ unsigned long idx;
             } else {
             code = (code & HCH_FST_MASK) | (0x000D << 10); // insert 'o' (not oh)
             }
+        }
     if (((code&HCH_FST_MASK)==HCH_FST_FILL_SHIFTED) &&
         ((code&HCH_MID_MASK)==HCH_MID_FILL_SHIFTED))
+        {
         if ((code&HCH_LST_MASK)==HCH_LST_FILL_SHIFTED)
 
             {
@@ -449,6 +456,7 @@ unsigned long idx;
                 if (Single[idx]==code) return (0xA400 | (idx+0xA1));
             return 0x2020;
             }
+        }
 
     c1=(code>>8);
     c2=(code & 0x00ff);
@@ -490,7 +498,7 @@ HANCHAR hch;
 
     pch = s;
     pch2 = s;
-    while (hch = hch_getNextHch(&pch))
+    while ((hch = hch_getNextHch(&pch)))
         {
         hch = hch_sy2ks(hch);
         if (hch==HCH_DOUBLE_SPACE)

@@ -8,7 +8,7 @@
 static MRESULT hchlb_wmCreate( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlb_wmDestroy( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlb_wmSize( HWND hwnd, MPARAM mp1, MPARAM mp2 );
-static MRESULT hchlb_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 );
+//static MRESULT hchlb_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlb_wmPaint( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlb_wmVscroll( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 
@@ -160,6 +160,7 @@ MRESULT hchlb_wmSize( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     return 0;
 }
 
+#if 0
 MRESULT hchlb_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {
     PHCHLB hchlb = WinQueryWindowPtr( hwnd, 0 );
@@ -169,6 +170,7 @@ MRESULT hchlb_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 
     return 0;
 }
+#endif
 
 MRESULT hchlb_wmPaint( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {

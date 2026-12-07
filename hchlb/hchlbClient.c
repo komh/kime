@@ -8,16 +8,16 @@
 static MRESULT hchlbc_wmCreate( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlbc_wmDestroy( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlbc_wmSize( HWND hwnd, MPARAM mp1, MPARAM mp2 );
-static MRESULT hchlbc_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 );
+//static MRESULT hchlbc_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlbc_wmChar( HWND hwnd, MPARAM mp1, MPARAM mp2 );
-static MRESULT hchlbc_wmButton1Down( HWND hwnd, MPARAM mp1, MPARAM mp2 );
-static MRESULT hchlbc_wmButton2Down( HWND hwnd, MPARAM mp1, MPARAM mp2 );
+//static MRESULT hchlbc_wmButton1Down( HWND hwnd, MPARAM mp1, MPARAM mp2 );
+//static MRESULT hchlbc_wmButton2Down( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlbc_wmButton1Click( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlbc_wmButton1DblClk( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 static MRESULT hchlbc_wmPaint( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 
 static MRESULT hchlbc_umRefresh( HWND hwnd, MPARAM mp1, MPARAM mp2 );
-static MRESULT hchlbc_umSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 );
+//static MRESULT hchlbc_umSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 );
 
 static void notify( HWND hwnd, USHORT notifyCode, MPARAM mp2 );
 static int pts2idx( PHCHLB hchlb, POINTS *pts );
@@ -102,6 +102,7 @@ MRESULT hchlbc_wmSize( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     return 0;
 }
 
+#if 0
 MRESULT hchlbc_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {
     USHORT  focus = SHORT1FROMMP( mp2 );
@@ -110,6 +111,7 @@ MRESULT hchlbc_wmSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 
     return 0;
 }
+#endif
 
 
 MRESULT hchlbc_wmChar( HWND hwnd, MPARAM mp1, MPARAM mp2 )
@@ -255,6 +257,7 @@ MRESULT hchlbc_wmChar( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     return MRFROMLONG( TRUE );
 }
 
+#if 0
 MRESULT hchlbc_wmButton1Down( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {
     if( WinQueryFocus( HWND_DESKTOP ) != hwnd )
@@ -270,6 +273,7 @@ MRESULT hchlbc_wmButton2Down( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 
     return MRFROMLONG( TRUE );
 }
+#endif
 
 MRESULT hchlbc_wmButton1Click( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {
@@ -433,12 +437,14 @@ MRESULT hchlbc_umRefresh( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     return 0;
 }
 
+#if 0
 MRESULT hchlbc_umSetFocus( HWND hwnd, MPARAM mp1, MPARAM mp2 )
 {
     WinSetFocus( HWND_DESKTOP, hwnd );
 
     return 0;
 }
+#endif
 
 void notify( HWND hwnd, USHORT notifyCode, MPARAM mp2 )
 {

@@ -43,7 +43,7 @@ APIRET rc;
     rc = DosGetInfoBlocks(&ptib,&ppib);
     if (rc != NO_ERROR)
         {
-        printf("DosGetInfoBlocks Error : %d\n",rc);
+        printf("DosGetInfoBlocks Error : %lu\n",rc);
         exit(-1);
         }
     ppib->pib_ultype = 3;
@@ -82,7 +82,7 @@ ULONG ctlData = FCF_TITLEBAR | FCF_SYSMENU | FCF_SIZEBORDER | FCF_MINMAX |
                     ID_APP,
                     &hwndClient )) == NULLHANDLE )
             {
-            printf("errorcode: %x\n",WinGetLastError(hab));
+            printf("errorcode: %lx\n",WinGetLastError(hab));
             break;
             }
 

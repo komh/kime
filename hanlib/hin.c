@@ -350,7 +350,7 @@ HIANotifWnd *notifList = NULL;
 ULONG notifListAllocSize = HIA_NOTIFLIST_DEFAULT_SIZE;
 HWND    hwndOwner = WinQueryWindow(hwnd,QW_OWNER);
 USHORT  Id      = WinQueryWindowUShort(hwnd,QWS_ID);
-int i;
+ULONG i;
 
     if (DosAllocMem((PPVOID)&hiabuf,sizeof(HIABuf),fALLOC))
         return MRFROMLONG(TRUE);
@@ -610,12 +610,14 @@ USHORT ckey;
             } else {    // if hch not completed
 
             if (workingHch)     // if exist composing hch
-            if (oldbufState)
-                HIA_NotifyToConnected(hia,HIAN_COMPO_STEP,
-                    MPFROM2SHORT(0,workingHch));
-                else
-                HIA_NotifyToConnected(hia,HIAN_COMPO_BEGIN,
-                    MPFROM2SHORT(0,workingHch));
+                {
+                if (oldbufState)
+                    HIA_NotifyToConnected(hia,HIAN_COMPO_STEP,
+                        MPFROM2SHORT(0,workingHch));
+                    else
+                    HIA_NotifyToConnected(hia,HIAN_COMPO_BEGIN,
+                        MPFROM2SHORT(0,workingHch));
+                }
             }
 
         return MRFROMLONG(TRUE);    // consumed
@@ -841,7 +843,7 @@ HIA *hia = WinQueryWindowPtr(hwnd,WINWORD_INSTANCE);
 
     if (mp1!=NULL)
         {
-        int i;
+        ULONG i;
 
         for (i=0;i<hia->notifListAllocSize;i++)
             if (hia->notifList[i].hwnd == (HWND)mp1)
@@ -869,7 +871,7 @@ HIA *hia = WinQueryWindowPtr(hwnd,WINWORD_INSTANCE);
 MRESULT hia_usermRegisterNotify(HWND hwnd,MPARAM mp1,MPARAM mp2)
 {
 HIA *hia = WinQueryWindowPtr(hwnd,WINWORD_INSTANCE);
-int i;
+ULONG i;
 
     if (mp1==NULL) return MRFROMLONG(FALSE);
 
@@ -886,7 +888,7 @@ int i;
 MRESULT hia_usermUnregisterNotify(HWND hwnd,MPARAM mp1,MPARAM mp2)
 {
 HIA *hia = WinQueryWindowPtr(hwnd,WINWORD_INSTANCE);
-int i;
+ULONG i;
 
     if (mp1==NULL) return MRFROMLONG(FALSE);
 
@@ -959,7 +961,7 @@ HIA *hia = WinQueryWindowPtr(hwnd,WINWORD_INSTANCE);
 
 void HIA_NotifyToList(HIA* hia,USHORT notifCode,MPARAM mp2)
 {
-int i;
+ULONG i;
 
     for (i=0;i<hia->notifListAllocSize;i++)
         if (hia->notifList[i].hwnd != NULLHANDLE)
