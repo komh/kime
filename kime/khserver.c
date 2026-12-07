@@ -295,7 +295,7 @@ MRESULT khs_umIsExceptWindow( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     WinQueryWindowProcess( hwndTarget, &pid, NULL );
 
 #ifdef DEBUG
-    fprintf( pkhscd->fp, "PID = %x\n", pid );
+    fprintf( pkhscd->fp, "PID = %lx\n", pid );
 #endif
 
     memset( pkhscd->pQTopLevel, 0, DOSQSS_BUFSIZE );
@@ -343,6 +343,8 @@ MRESULT khs_umReloadExceptFile( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     exceptDestroyListBuf( pkhscd->exceptListBuf );
 
     pkhscd->exceptListBuf = exceptCreateListBuf( EXCEPT_LIST_FILE );
+
+    return 0;
 }
 
 #ifdef DEBUG

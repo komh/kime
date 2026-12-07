@@ -13,7 +13,7 @@ HANCHAR hch;
 	dst = str;
 	hch = hch_getNextHch(&src);
 	
-	while (*(dst++)=*(src++));
+	while ((*(dst++)=*(src++)));
 	
 	return hch;
 }
@@ -27,7 +27,7 @@ HANCHAR hch_deleteHchStx(unsigned char* str,int stx)
 #endif
 
 	if (str==NULL) return 0;
-	if (strlen(str)<=stx) return 0;
+	if (strlen((char *)str)<=(size_t)stx) return 0;
 	
 	return hch_deleteHch(str+stx);
 }

@@ -128,7 +128,7 @@ USHORT		oldkey;
 		case HIABUF_FST:
 			if (HKEYKIND(key) == HIA_KEY_CONSONANT)
 				{
-				if (hch = HIAMakeDFST2(oldhch,oldkey,key))
+				if ((hch = HIAMakeDFST2(oldhch,oldkey,key)))
 					{
 					HIABufPush(inbuf,hch,key);
 					} else {
@@ -229,7 +229,7 @@ USHORT		oldkey;
 		case HIABUF_LST:
 			if (HKEYKIND(key) == HIA_KEY_CONSONANT)
 				{
-				if (hch = HIAMakeDLST2(oldhch,oldkey,key))
+				if ((hch = HIAMakeDLST2(oldhch,oldkey,key)))
 					{
 					HIABufPush(inbuf,hch,key);
 

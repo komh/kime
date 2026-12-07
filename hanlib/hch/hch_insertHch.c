@@ -10,7 +10,7 @@ unsigned char *dst,*src;
 
 	if (!str) return NULL;
 
-	src = str+strlen(str);
+	src = str+strlen((char *)str);
 	if (ISHCH(hch))
 		dst = src+2;
 		else
@@ -42,7 +42,7 @@ unsigned char *pch = str;
 #endif
 
 	if (str==NULL) return 0;
-	if (strlen(str)<stx) return 0;
+	if (strlen((char *)str)<(size_t)stx) return 0;
 	
 	pch = hch_insertHch(str+stx,hch);
 	if (pch==NULL) return 0;

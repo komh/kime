@@ -11,10 +11,10 @@ HANCHAR hch;
 
 	if (!str) return NULL;
 
-	while (hch = hch_getNextHch(&pch))
+	while ((hch = hch_getNextHch(&pch)))
 		if (!ISHCH(hch))
 			{
-			char *pch2 = pch-1;
+			unsigned char *pch2 = pch-1;
 			if ((*pch2>='A')&&(*pch2<='Z'))
 				{
 				*pch2 -= 'A';

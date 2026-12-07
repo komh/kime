@@ -39,7 +39,7 @@ MRESULT optDlg_wmInitDlg( HWND hwnd, MPARAM mp1, MPARAM mp2 )
     PCHAR           pch;
     LONG            cxScreen, cyScreen;
     RECTL           rcl;
-    int             id;
+    ULONG           id;
     int             i;
 
     param = PVOIDFROMMP( mp2 );
@@ -174,7 +174,7 @@ MRESULT optDlg_wmDrawItem( HWND hwnd, MPARAM mp1, MPARAM mp2 )
         return MRFROMLONG( FALSE );
 
     WinQueryLboxItemText( poi->hwnd, poi->idItem, str, maxLen + 1 );
-    hch_ks2systr( str );
+    hch_ks2systr(( unsigned char * )str );
 
     fgColor = GpiQueryColor( poi->hps );
     bgColor = GpiQueryBackColor( poi->hps );

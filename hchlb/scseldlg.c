@@ -170,7 +170,7 @@ MRESULT scselDlg_wmDrawItem( HWND hwnd, MPARAM mp1, MPARAM mp2 )
         return MRFROMLONG( FALSE );
 
     WinQueryLboxItemText( poi->hwnd, poi->idItem, str, maxLen + 1 );
-    hch_ks2systr( str );
+    hch_ks2systr(( unsigned char * )str );
 
     fgColor = GpiQueryColor( poi->hps );
     bgColor = GpiQueryBackColor( poi->hps );

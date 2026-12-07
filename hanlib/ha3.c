@@ -233,7 +233,7 @@ USHORT		oldkey;
 			HIABufPush(inbuf,hch,key);
 			break;
 		case HIA_KEY_LST:
-			if (hch = HIAMakeDLST3(oldhch,oldkey,key))
+			if ((hch = HIAMakeDLST3(oldhch,oldkey,key)))
 				{
 				HIABufPush(inbuf,hch,key);
 				} else {

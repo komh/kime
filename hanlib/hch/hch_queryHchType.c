@@ -11,9 +11,9 @@ HANCHAR hch;
 #endif
 
 	if (!str) return -1;
-	if (strlen(str)<=stx) return -1;
+	if (strlen((char *)str)<=(size_t)stx) return -1;
 
-	while (hch = hch_getNextHch(&pch))
+	while ((hch = hch_getNextHch(&pch)))
 		{
 		if (ISHCH(hch))
 			{

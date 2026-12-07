@@ -321,7 +321,7 @@ static PFN_IMBROADCASTDATA pfnImBroadcastData = NULL;
 
 BOOL IM32Init( VOID )
 {
-    UCHAR szErrorName[ 256 ];
+    CHAR szErrorName[ 256 ];
 
     if( fIM32Inited )
         return TRUE;

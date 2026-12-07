@@ -35,7 +35,7 @@
 
 #include "kime.h"
 #include "kimehook.h"
-#include "kimeconv.inc"
+//#include "kimeconv.inc"
 
 #include "except.h"
 #include "inputbox.h"
@@ -283,10 +283,10 @@ BOOL EXPENTRY installHook( HAB habAB, PHOOKDATA phd )
         return FALSE;
 
     hab = habAB;
-    WinSetHook( hab, NULLHANDLE, HK_INPUT, ( PFN )inputHook, hm );
-    WinSetHook( hab, NULLHANDLE, HK_ACCEL, ( PFN )accelHook, hm );
-    WinSetHook( hab, NULLHANDLE, HK_SENDMSG, ( PFN )sendMsgHook, hm );
-    WinSetHook( hab, NULLHANDLE, HK_DESTROYWINDOW, (PFN)destroyWindowHook, hm );
+    WinSetHook( hab, NULLHANDLE, HK_INPUT, ( PFN )( PVOID )inputHook, hm );
+    WinSetHook( hab, NULLHANDLE, HK_ACCEL, ( PFN )( PVOID )accelHook, hm );
+    WinSetHook( hab, NULLHANDLE, HK_SENDMSG, ( PFN )( PVOID )sendMsgHook, hm );
+    WinSetHook( hab, NULLHANDLE, HK_DESTROYWINDOW, ( PFN )( PVOID )destroyWindowHook, hm );
 
     hwndKime = phd->hd_hwndKime;
     hwndHIA = phd->hd_hwndHIA;
@@ -307,10 +307,10 @@ VOID EXPENTRY uninstallHook( VOID )
 {
     WinSubclassWindow( hwndKime, oldKimeWndProc );
 
-    WinReleaseHook( hab, NULLHANDLE, HK_INPUT, ( PFN )inputHook, hm );
-    WinReleaseHook( hab, NULLHANDLE, HK_ACCEL, ( PFN )accelHook, hm );
-    WinReleaseHook( hab, NULLHANDLE, HK_SENDMSG, ( PFN )sendMsgHook, hm );
-    WinReleaseHook( hab, NULLHANDLE, HK_DESTROYWINDOW, (PFN)destroyWindowHook, hm );
+    WinReleaseHook( hab, NULLHANDLE, HK_INPUT, ( PFN )( PVOID )inputHook, hm );
+    WinReleaseHook( hab, NULLHANDLE, HK_ACCEL, ( PFN )( PVOID )accelHook, hm );
+    WinReleaseHook( hab, NULLHANDLE, HK_SENDMSG, ( PFN )( PVOID )sendMsgHook, hm );
+    WinReleaseHook( hab, NULLHANDLE, HK_DESTROYWINDOW, ( PFN )( PVOID )destroyWindowHook, hm );
 
     WinBroadcastMsg(HWND_DESKTOP, WM_NULL, 0, 0, BMSG_FRAMEONLY | BMSG_POST);
 }

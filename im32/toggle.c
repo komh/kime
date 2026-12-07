@@ -18,7 +18,6 @@ BOOL queryIMEHanEng( HWND hwnd )
 
 VOID toggleIMEHanEng( HWND hwnd )
 {
-    HWND hwndIm;
     HIMI himi;
     ULONG ulInputMode, ulConversionMode;
 

@@ -21,7 +21,7 @@ int hch_decStx(unsigned char *str,int *pstx)
 
 int hch_incStx(unsigned char *str,int *pstx)
 {
-	if (*pstx >= strlen(str))
+	if ((size_t)*pstx >= strlen((char *)str))
 		return 0L;
 	if (hch_queryHchType(str,*pstx) == HCH_HAN)
 		{
